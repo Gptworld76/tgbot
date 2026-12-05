@@ -1,0 +1,5 @@
+aiogram>=3.20,<4
+Telethon>=1.41,<2
+aiosqlite>=0.21,<1
+python-dotenv>=1.1,<2
+httpx>=0.27,<1

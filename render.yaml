@@ -1,0 +1,30 @@
+services:
+  - type: worker
+    name: sherlok-gram
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.main
+    envVars:
+      - key: RUN_MODE
+        value: both
+      - key: DATA_DIR
+        value: /var/data
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        sync: false
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: USER_SESSION
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+    disk:
+      name: sherlok-gram-data
+      mountPath: /var/data
+      sizeGB: 1
